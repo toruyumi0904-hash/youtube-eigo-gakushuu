@@ -1,6 +1,18 @@
 # YouTube英語学習アプリ (MVP)
 
-YouTube動画を教材として、日本語訳・要約・重要単語・理解度クイズ付きで学習できるアプリ。要件は `requirements.md`、実装方針は `.claude/plans/` を参照。
+**公開URL: https://youtube-eigo-gakushuu.vercel.app**
+
+初中級レベル(TOEIC400〜500点相当)の英語学習者向けに、好きなYouTube動画を教材として登録すると、日本語訳・要約・重要単語・理解度クイズを自動生成してくれるアプリです。動画を見るだけでは身につかない語彙や表現を、効率よく学習できる状態を目指しています。詳細な要件は `requirements.md` を参照。
+
+## スクリーンショット
+
+| ログイン                                    | ホーム(検索・登録・一覧)                 |
+| ------------------------------------------- | ---------------------------------------- |
+| ![ログイン画面](docs/screenshots/login.png) | ![ホーム画面](docs/screenshots/home.png) |
+
+| 学習ページ(要約・訳・単語)                         | クイズ                                   |
+| -------------------------------------------------- | ---------------------------------------- |
+| ![学習ページ](docs/screenshots/video-learning.png) | ![クイズ画面](docs/screenshots/quiz.png) |
 
 ## セットアップ
 
@@ -25,6 +37,13 @@ YouTube動画を教材として、日本語訳・要約・重要単語・理解�
 
 ## 技術スタック
 
-Next.js 16 (App Router) + Supabase (Postgres/Auth/RLS) + Vercel。字幕取得は非公式ライブラリ(`youtube-transcript`)を自動取得の第一手段とし、失敗時は手動貼り付けにフォールバックする。翻訳・要約・単語抽出・クイズ生成はGoogle Gemini APIを使用。
+- **フロントエンド/バックエンド**: Next.js 16 (App Router, TypeScript) + Tailwind CSS
+- **DB/認証**: Supabase (Postgres, Auth: Email + Google OAuth, Row Level Security)
+- **ホスティング**: Vercel
+- **外部API**: YouTube Data API v3(検索・メタデータ取得)、`youtube-transcript`(非公式、字幕自動取得。失敗時は手動貼り付けにフォールバック)、Google Gemini API(翻訳・要約・単語抽出・クイズ生成)
 
 Next.js 16では `middleware.ts` が `proxy.ts` にリネームされている点に注意(本プロジェクトは `proxy.ts` を使用)。
+
+## リポジトリ
+
+https://github.com/toruyumi0904-hash/youtube-eigo-gakushuu
